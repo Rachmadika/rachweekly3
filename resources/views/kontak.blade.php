@@ -1,10 +1,10 @@
 @extends('layouts.main')
 
 @section('content')
-    <div class="text-center">
+    <div class="text-center mt-5">
         <h1>Halaman Kontak</h1>
         <p>
-            Gmail :
+            Email :
             <a href="mailto:rizaqif52@gmail.com">rizaqif52@gmail.com</a>
         </p>
         <p>

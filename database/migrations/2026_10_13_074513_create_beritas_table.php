@@ -18,9 +18,7 @@ class CreateBeritasTable extends Migration
             $table->string('judul');
             $table->string('slug')->unique();
             $table->string('penulis');
-            $table->text('excerpt');
-            $table->text('body');
-            $table->timestamp('published_at')->nullable();
+            $table->text('konten');
             $table->timestamps();
         });
     }

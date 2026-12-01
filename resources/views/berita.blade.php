@@ -1,19 +1,24 @@
 @extends('layouts.main')
 
 @section('content')
-    <h1 class="mb-4">Halaman Berita</h1>
-    @if ($berita->count())
-        @foreach ($berita as $item)
+    <div class="mt-4">
+        <h1 class="mb-4">Halaman Berita</h1>
+
+        @forelse ($beritas as $berita)
             <article class="mb-5 border-bottom pb-4">
                 <h2>
-                    <a href="/berita/{{ $item->slug }}" class="text-decoration-none">{{ $item->judul }}</a>
+                    <a href="{{ route('berita.show', $berita->slug) }}" class="text-decoration-none">
+                        {{ $berita->judul }}
+                    </a>
                 </h2>
-                <h5>Oleh: {{ $item->penulis }}</h5>
-                <p>{{ $item->excerpt }}</p>
-                <a href="/berita/{{ $item->slug }}" class="text-decoration-none">Baca selengkapnya..</a>
+                <h5 class="text-muted">Oleh: {{ $berita->penulis }}</h5>
+                <p>{{ \Illuminate\Support\Str::limit($berita->konten, 180) }}</p>
+                <a href="{{ route('berita.show', $berita->slug) }}" class="text-decoration-none">
+                    Baca selengkapnya..
+                </a>
             </article>
-        @endforeach
-    @else
-        <p class="text-center fs-4">Tidak ada berita ditemukan.</p>
-    @endif
+        @empty
+            <p class="text-center fs-4">Belum ada berita yang dipublikasikan.</p>
+        @endforelse
+    </div>
 @endsection

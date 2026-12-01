@@ -1,40 +1,43 @@
 <?php
 
-use App\Models\Berita;
+use App\Http\Controllers\BeritaController;
+use App\Http\Controllers\MahasiswaController;
 use Illuminate\Support\Facades\Route;
+
+/*
+|--------------------------------------------------------------------------
+| Web Routes
+|--------------------------------------------------------------------------
+|
+| Here is where you can register web routes for your application. These
+| routes are loaded by the RouteServiceProvider within a group which
+| contains the "web" middleware group. Now create something great!
+|
+*/
 
 Route::get('/', function () {
     return view('home', [
-        "title" => "Home"
+        "title" => "Home",
     ]);
-});
+})->name('home');
 
 Route::get('/profile', function () {
     return view('profile', [
         "title" => "Profile",
         "jeneng" => "Rachmadika",
         "nim" => "13242520055",
-        "prodi" => "teknologi informasi",
-        "gambar" => "rach.png"
+        "prodi" => "Teknologi Informasi",
+        "gambar" => "rach.png",
     ]);
-});
+})->name('profile');
 
-Route::get('/berita', function () {
-    return view('berita', [
-        'title' => 'Berita',
-        'berita' => Berita::latest()->get()
-    ]);
-});
+Route::get('/berita', [BeritaController::class, 'tampilBerita'])->name('berita.index');
+Route::get('/berita/{slug}', [BeritaController::class, 'getBerita'])->name('berita.show');
 
-Route::get('/berita/{slug}', function ($slug) {
-    return view('beritatunggal', [
-        'title' => 'Detail Berita',
-        'berita' => Berita::where('slug', $slug)->firstOrFail()
-    ]);
-});
+Route::get('/mahasiswa', [MahasiswaController::class, 'index'])->name('mahasiswa');
 
 Route::get('/kontak', function () {
     return view('kontak', [
-        "title" => "Kontak"
+        "title" => "Kontak",
     ]);
-});
+})->name('kontak');

@@ -9,5 +9,10 @@ class Berita extends Model
 {
     use HasFactory;
 
-    protected $guarded = ['id'];
+    protected $fillable = [
+        'judul',
+        'slug',
+        'penulis',
+        'konten',
+    ];
 }
