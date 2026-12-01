@@ -13,6 +13,9 @@
             <a class="nav-link {{ (($title ?? '') === "Berita" ? 'active' : '') }}" href="{{ route('berita.index') }}">Berita</a>
             </li>
             <li class="nav-item">
+            <a class="nav-link {{ request()->routeIs('mahasiswa') ? 'active' : '' }}" href="{{ route('mahasiswa') }}">Data Mahasiswa</a>
+            </li>
+            <li class="nav-item">
             <a class="nav-link {{ (($title ?? '') === "Profile" ? 'active' : '') }}" href="{{ route('profile') }}">Profil</a>
             </li>
             <li class="nav-item">

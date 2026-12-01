@@ -6,10 +6,13 @@
         <p class="text-muted">Daftar mahasiswa Program Studi Teknologi Informasi.</p>
     </div>
 
-    <button type="button" class="btn-solid theme-success">Tambah +</button>
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <button type="button" class="btn-solid theme-success">Tambah +</button>
+        <a href="{{ route('home') }}" class="btn-solid theme-primary">Kembali ke Halaman Utama</a>
+    </div>
 
     <div class="border rounded overflow-hidden mt-4 table-responsive">
-        <table class="table table-striped mb-0 align-middle">
+        <table class="table table-striped mb-0 align-middle" style="--bs-theme-bg-subtle: #ffffff; --bs-theme-fg: #212529; --bs-table-bg: #ffffff; --bs-table-color: #212529; --bs-table-border-color: #dee2e6;">
             <thead>
                 <tr>
                     <th scope="col">No</th>
